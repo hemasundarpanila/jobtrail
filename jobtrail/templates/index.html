@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobTrail – hiring links & application tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Job<span>Trail</span></h1>
+  <p>Find hiring links shared by students. Track every application.</p>
+  <button id="theme" aria-label="Toggle theme">◐</button>
+</header>
+<main>
+  <section class="panel">
+    <h2>Openings</h2>
+    <div class="row">
+      <input id="q" type="search" placeholder="Search title or company…">
+      <select id="type"><option value="">All types</option>
+        {% for t in types %}<option>{{ t }}</option>{% endfor %}</select>
+    </div>
+    <div id="jobs" aria-live="polite"></div>
+    <div class="pager"><button id="prev">←</button><span id="pageinfo"></span><button id="next">→</button></div>
+    <details>
+      <summary>+ Share a hiring link</summary>
+      <form id="add">
+        <input name="title" placeholder="Job title" required>
+        <input name="company" placeholder="Company" required>
+        <select name="type">{% for t in types %}<option>{{ t }}</option>{% endfor %}</select>
+        <input name="url" type="url" placeholder="https://…" required>
+        <button>Share</button>
+        <p id="msg"></p>
+      </form>
+    </details>
+  </section>
+  <section class="panel">
+    <h2>My tracker</h2>
+    <div class="stats"><canvas id="chart" width="320" height="160"></canvas>
+      <p>Interview rate: <b id="rate">0%</b></p></div>
+    <div id="board"></div>
+  </section>
+</main>
+<script>const STATUSES = {{ statuses|tojson }};</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
